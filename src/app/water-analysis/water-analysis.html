@@ -1,0 +1,61 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+
+  <!-- Add Patient Form -->
+  <div class="form-card">
+    <h2>Add New Water Analysis Records</h2>
+
+
+    <div class="form-grid">
+      <input type="date" [value]="date()" (input)="date.set($any($event.target).value)" placeholder="When the sample was taken">
+      <input type="text" [value]="sourceAddress()" (input)="sourceAddress.set($any($event.target).value)" placeholder="Where the water was collected">
+      <select title="Water Status" aria-label="Water Status" [value]="waterStatus()" (change)="waterStatus.set($any($event.target).value)">
+        <option value="" disabled>Select water status</option>
+        @for (s of waterStatusOptions; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+      <input type="text" [value]="remarks()" (input)="remarks.set($any($event.target).value)" placeholder="Explanation for the result">
+    </div>
+
+
+    <button class="add-btn" (click)="addPatient()">Add Water Analysis Record</button>
+  </div>
+
+
+  <hr>
+
+
+  <!-- Patient List -->
+  <h2>Water Analysis Records</h2>
+
+
+  @for (patient of patients; track patient.id) {
+    <div class="patient-card">
+      <div class="patient-grid">
+        <input title="Date" [value]="patient.date" (input)="patient.date = $any($event.target).value">
+        <input title="Source Address" aria-label="Source Address" [value]="patient.sourceAddress" (input)="patient.sourceAddress = $any($event.target).value">
+        <select title="Water Status" aria-label="Water Status" [value]="patient.waterStatus" (change)="patient.waterStatus = $any($event.target).value">
+          @for (s of waterStatusOptions; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+        <input title="Remarks" aria-label="Remarks" [value]="patient.remarks" (input)="patient.remarks = $any($event.target).value">
+      </div>
+
+
+      <div class="button-group">
+        <button class="update-btn"
+          (click)="updatePatient(patient.id, patient.date, patient.sourceAddress, patient.waterStatus, patient.remarks)">
+          Update
+        </button>
+
+
+        <button class="delete-btn" (click)="deletePatient(patient.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,58 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+
+  <!-- Add Patient Form -->
+  <div class="form-card">
+    <h2>Add New Rabies Case</h2>
+
+
+    <div class="form-grid">
+      <input type="date" [value]="date()" (input)="date.set($any($event.target).value)" placeholder="Date">
+      <input type="text" [value]="patientName()" (input)="patientName.set($any($event.target).value)" placeholder="Name of Patient">
+      <input type="number" [value]="age()" (input)="age.set($any($event.target).valueAsNumber)" placeholder="Age">
+      <input type="text" [value]="gender()" (input)="gender.set($any($event.target).value)" placeholder="Gender">
+      <input type="text" [value]="animal()" (input)="animal.set($any($event.target).value)" placeholder="Type of Animal">
+      <input type="text" [value]="treatment()" (input)="treatment.set($any($event.target).value)" placeholder="Provided Treatment">
+      <input type="text" [value]="status()" (input)="status.set($any($event.target).value)" placeholder="Status of Rabies">
+    </div>
+
+
+    <button class="add-btn" (click)="addPatient()">Add Patient</button>
+  </div>
+
+
+  <hr>
+
+
+  <!-- Patient List -->
+  <h2>Rabies Cases</h2>
+
+
+  @for (patient of patients; track patient.id) {
+    <div class="patient-card">
+      <div class="patient-grid">
+        <input title="Date" [value]="patient.date" (input)="patient.date = $any($event.target).value">
+        <input title="Name" [value]="patient.name" (input)="patient.name = $any($event.target).value">
+        <input title="Age" type="number" [value]="patient.age" (input)="patient.age = $any($event.target).valueAsNumber">
+        <input title="Gender" [value]="patient.gender" (input)="patient.gender = $any($event.target).value">
+        <input title="Animal" [value]="patient.animal" (input)="patient.animal = $any($event.target).value">
+        <input title="Treatment" [value]="patient.treatment" (input)="patient.treatment = $any($event.target).value">
+        <input title="Status" [value]="patient.status" (input)="patient.status = $any($event.target).value">
+      </div>
+
+
+      <div class="button-group">
+        <button class="update-btn"
+          (click)="updatePatient(patient.id, patient.name, patient.age, patient.date, patient.gender, patient.animal, patient.treatment, patient.status)">
+          Update
+        </button>
+
+
+        <button class="delete-btn" (click)="deletePatient(patient.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  }
+</div>
